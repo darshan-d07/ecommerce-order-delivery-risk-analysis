@@ -1,5 +1,13 @@
 import pandas as pd
-orders = pd.read_csv("Data/olist_orders_dataset.csv")
+orders = pd.read_csv("cleaned_data/orders.csv")
+order_items = pd.read_csv("cleaned_data/order_items.csv")
+sellers = pd.read_csv("cleaned_data/sellers.csv")
+customers = pd.read_csv("cleaned_data/customers.csv")
+payments = pd.read_csv("cleaned_data/payments.csv")
+products = pd.read_csv("cleaned_data/products.csv")
+reviews = pd.read_csv("cleaned_data/reviews.csv")
+
+print(orders.head())
 print(orders.head())
 print(orders.info())
 print(orders.isnull().sum())
@@ -47,9 +55,6 @@ payments = pd.read_csv("Data/olist_order_payments_dataset.csv")
 products = pd.read_csv("Data/olist_products_dataset.csv")
 reviews = pd.read_csv("Data/olist_order_reviews_dataset.csv")
 print(order_items.head())
-
-# Connect order delivery data with seller information
-
 seller_orders = pd.merge(
     delivered_orders,
     order_items,
