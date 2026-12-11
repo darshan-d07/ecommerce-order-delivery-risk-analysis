@@ -2,6 +2,7 @@
 import streamlit as st
 import pandas as pd
 import sqlite3
+import os
 
 st.set_page_config(
     page_title="E-commerce Risk Analysis System",
@@ -97,7 +98,31 @@ st.sidebar.caption("DATA SOURCE")
 st.sidebar.write("Olist E-commerce Dataset")
 st.sidebar.caption("Historical data | 2016–2018")
 
-conn = sqlite3.connect("database/ecommerce.db")
+os.makedirs("database", exist_ok=True)
+
+db_path = "database/ecommerce.db"
+
+if not os.path.exists(db_path):
+
+    files = {
+        "orders": "cleaned_data/orders.csv",
+        "order_items": "cleaned_data/order_items.csv",
+        "sellers": "cleaned_data/sellers.csv",
+        "customers": "cleaned_data/customers.csv",
+        "payments": "cleaned_data/payments.csv",
+        "products": "cleaned_data/products.csv",
+        "reviews": "cleaned_data/reviews.csv"
+    }
+
+    conn = sqlite3.connect(db_path)
+
+    for table_name, file_path in files.items():
+        df = pd.read_csv(file_path)
+        df.to_sql(table_name, conn, if_exists="replace", index=False)
+
+    conn.close()
+
+conn = sqlite3.connect(db_path)
 orders = pd.read_sql_query("SELECT * FROM orders", conn)
 conn.close()
 

@@ -90,26 +90,10 @@ order_inventory_system/
 ```
 
 ## How to Run
-
-1. Clone or download this repository.
-2. Install the required libraries:
-
-```bash
 pip install -r requirements.txt
-```
-
-3. Ensure the dataset CSV files are inside the `Data` folder.
-4. Run the database preparation script:
-
-```bash
+python clean_data.py
 python main.py
-```
-
-5. Launch the Streamlit application:
-
-```bash
 python -m streamlit run app.py
-```
 
 ## Project Limitations
 - Uses historical data, not live e-commerce transactions.
